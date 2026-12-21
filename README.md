@@ -1,16 +1,26 @@
-# smart_attend
+# SmartAttend
 
-A new Flutter project.
+A Flutter mobile prototype for recording attendance using QR codes and device location.
 
-## Getting Started
+## How it works
 
-This project is a starting point for a Flutter application.
+1. Scan a QR code using the device camera.
+2. Confirm attendance and grant location permission.
+3. Capture the current GPS position and timestamp.
+4. Store the attendance record in Cloud Firestore and display the result.
 
-A few resources to get you started if this is your first Flutter project:
+## Technology
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter, Dart 3.7.2+, Firebase Core, Cloud Firestore, Geolocator and QR Code Scanner.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Local setup
+
+Install Flutter, configure your own Firebase project for the target mobile platform, and enable the required camera and location permissions. Run `flutter pub get`, then `flutter run` on a compatible device.
+
+## Engineering considerations
+
+The prototype handles denied location permissions, unavailable GPS, write failures, loading state and camera disposal. Records contain QR data, a client timestamp and latitude/longitude.
+
+## Limitations and next steps
+
+This is a prototype, not a production attendance verification system. Authentication, server-side timestamps, QR validation, duplicate prevention, geofencing, restrictive Firestore rules and location-data retention controls are needed before real deployment. Use synthetic data for development. Live device and Firebase integration tests have not been verified in this portfolio review.
